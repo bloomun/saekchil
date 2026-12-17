@@ -450,7 +450,7 @@ const tmp=mkC(1,1),tc=tmp.getContext('2d'),mk=mkC(1,1),mc=mk.getContext('2d'),sn
 let W=0,H=0,LINE=null,LAB=null,BOX=null,MKI=null,maskL=-1,G=null,cur=null,busyNow=true;
 const patCache=new Map();
 function busy(on,t){busyNow=on;$('busy').hidden=!on;if(t)$('busyTxt').textContent=t}
-let tT=0;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>{t.hidden=true},2600)}
+let tT=0;function toast(m,ms){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>{t.hidden=true},ms||2600)}
 const show=v=>{$('edit').hidden=v!=='edit';$('home').hidden=v!=='home'};
 
 /* ---------- 칸 나누기 ---------- */
@@ -629,7 +629,7 @@ async function openPic(id){
  await saveNow();
  let pic=SAMPLES.find(s=>s.id===id);if(!pic)pic=await dbGet('pics',id);if(!pic)pic=SAMPLES[0];
  const imp=pic.kind==='import';let w,h;if(imp){w=pic.w;h=pic.h}else{const k=2048/Math.max(pic.w,pic.h);w=Math.round(pic.w*k);h=Math.round(pic.h*k)}
- for(const c of[cvP,cvL,cvV,tmp,mk,snap,shCv]){c.width=w;c.height=h}W=w;H=h;MKI=mc.createImageData(W,H);maskL=-1;patCache.clear();
+ for(const c of[cvP,cvL,cvV,mk,snap,shCv]){c.width=w;c.height=h}W=w;H=h;MKI=mc.createImageData(W,H);maskL=-1;patCache.clear();
  lc.clearRect(0,0,W,H);if(imp){const b=await loadImg(pic.line);if(b)lc.drawImage(b,0,0,W,H)}else drawSample(lc,pic,W,H);
  const a=lc.getImageData(0,0,W,H).data,thr=imp?(pic.lth||200):100;LINE=new Uint8Array(W*H);for(let i=0,j=3;i<LINE.length;i++,j+=4)LINE[i]=a[j]>=thr?1:0;
  const rg=regions(LINE,W,H,imp?(pic.gap==null?2:pic.gap):0);LAB=rg.lab;BOX=rg.box;
@@ -684,11 +684,17 @@ function styleFor(x){if(S.tool==='eraser')return'#000';const hex=S.hex,m=S.mat;
  const key=(x===pc?'p':x===tc?'t':x===vc?'v':'h')+m+hex;
  if(m==='grad'){if(!S.grad)S.grad={};if(!S.grad[key]){const b=hexRGB(hex),y0=S.clip?BOX[4*S.L+1]:0,y1=S.clip?BOX[4*S.L+3]:H,g=x.createLinearGradient(0,y0,0,Math.max(y0+1,y1));g.addColorStop(0,css(lighten(b,.7)));g.addColorStop(.55,hex);g.addColorStop(1,css(darken(b,.25)));S.grad[key]=g}return S.grad[key]}
  let q=patCache.get(key);if(!q){q=x.createPattern(tile(m,hex).c,'repeat');patCache.set(key,q)}return q}
-/* 지우개: 그림판에 바로 지운다 */
-function paintShape(fn,ax,ay,bx,by){const x0=Math.max(0,Math.floor(ax)),y0=Math.max(0,Math.floor(ay)),x1=Math.min(W,Math.ceil(bx)),y1=Math.min(H,Math.ceil(by)),w=x1-x0,h=y1-y0;if(w<=0||h<=0)return;
+/* 지우개. 칸 밖까지 지울 때는 그림판에서 바로 지운다(원래 가볍다).
+   칸 안에만 지울 때는 칸 덮개를 씌우는 합성이 무거우므로, 한 화면 동안 지나간 자리를 획 버퍼(shCv)에 모았다가
+   덮개 합성과 지우기를 화면마다 한 번만 한다. 조각마다 하던 때와 결과는 같다(겹친 가장자리도 같은 비율로 지워진다) */
+function paintShape(fn,ax,ay,bx,by){
+ if(S.clip){if(!markB(ax,ay,bx,by))return;hc.save();fn(hc);hc.restore();return}
+ const x0=Math.max(0,Math.floor(ax)),y0=Math.max(0,Math.floor(ay)),x1=Math.min(W,Math.ceil(bx)),y1=Math.min(H,Math.ceil(by));if(x1<=x0||y1<=y0)return;
  if(x0<S.x0)S.x0=x0;if(y0<S.y0)S.y0=y0;if(x1>S.x1)S.x1=x1;if(y1>S.y1)S.y1=y1;ensureSnap(x0,y0,x1,y1);
- if(S.clip){ensureMask(x0,y0,x1,y1);tc.save();tc.beginPath();tc.rect(x0,y0,w,h);tc.clip();tc.clearRect(x0,y0,w,h);fn(tc);tc.globalCompositeOperation='destination-in';tc.drawImage(mk,x0,y0,w,h,x0,y0,w,h);tc.restore();pc.save();pc.globalCompositeOperation='destination-out';pc.drawImage(tmp,x0,y0,w,h,x0,y0,w,h);pc.restore()}
- else{pc.save();pc.globalCompositeOperation='destination-out';fn(pc);pc.restore()}}
+ pc.save();pc.globalCompositeOperation='destination-out';fn(pc);pc.restore()}
+function eraseFlush(){if(!S||!dirtyB)return;const[x0,y0,x1,y1]=dirtyB,w=x1-x0,h=y1-y0;dirtyB=null;ensureSnap(x0,y0,x1,y1);
+ if(S.clip){ensureMask(x0,y0,x1,y1);hc.save();hc.beginPath();hc.rect(x0,y0,w,h);hc.clip();hc.globalCompositeOperation='destination-in';hc.drawImage(mk,x0,y0,w,h,x0,y0,w,h);hc.restore()}
+ pc.save();pc.globalCompositeOperation='destination-out';pc.drawImage(shCv,x0,y0,w,h,x0,y0,w,h);pc.restore();hc.clearRect(x0,y0,w,h)}
 function curve(a,c,b,w){const pad=w/2+2;paintShape(x=>{x.strokeStyle='#000';x.lineWidth=w;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(a.x,a.y);x.quadraticCurveTo(c.x,c.y,b.x,b.y);x.stroke()},Math.min(a.x,b.x,c.x)-pad,Math.min(a.y,b.y,c.y)-pad,Math.max(a.x,b.x,c.x)+pad,Math.max(a.y,b.y,c.y)+pad)}
 function dot(cx,cy,w){const r=w/2;paintShape(x=>{x.fillStyle='#000';x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.fill()},cx-r-2,cy-r-2,cx+r+2,cy+r+2)}
 /* 붓·도장: 한 획을 따로 모아 그린 뒤(shCv) 칸 덮개와 종이 결을 씌워 보여 주고(cvView), 손을 떼면 그림판에 옮긴다 */
@@ -747,12 +753,13 @@ function drawStamp(x,cx,cy,size,rot,key){const s=STAMPS[key];if(!s)return;const 
  if(s.hl){const[hx,hy,rx,ry,dg]=s.hl;x.fillStyle='rgba(255,255,255,.6)';x.fill(tp(E(hx,hy,rx,ry,dg)))}x.restore()}
 function stampAt(cx,cy){const size=stampSize(),r=size*.8;if(!markB(cx-r,cy-r,cx+r,cy+r))return;drawStamp(hc,cx,cy,size,(S.rnd()-.5)*.5,S.stamp);S.dist+=40}
 function strokeBegin(p){
+ fpsLast=0;fpsIv.length=0;if(!fpsOn){fpsOn=true;requestAnimationFrame(fpsTick)}
  const tool=st.tool,er=tool==='eraser';let clip=(tool==='brush'||er)&&st.lock&&!!LAB,L=-1;
  if(clip){L=labelAt(p.x,p.y);if(L<0)clip=false;else if(maskL!==L||!mkT)resetMask(L)}
  if(er)resetSnap();
  const bp=tool==='brush'?BP[st.brush]:{a:1},w=widthOf(p,tool,st.brush);
  S={tool,brush:st.brush,stamp:st.stamp,bp,mat:st.mat,hex:st.hex,clip,L,dist:0,acc:0,pred:null,tail:null,tailB:null,x0:1e9,y0:1e9,x1:-1e9,y1:-1e9,last:{x:p.x,y:p.y,w},mid:{x:p.x,y:p.y},sm:{x:p.x,y:p.y},grad:null,rnd:rng((Math.random()*4294967295)>>>0)};
- if(er){dot(p.x,p.y,w);return}
+ if(er){dirtyB=null;dot(p.x,p.y,w);eraseFlush();return}
  cvV.style.opacity=bp.a;dirtyB=null;
  if(tool==='stamp')stampAt(p.x,p.y);else bDot(p.x,p.y,w);
  flushView();if(st.mode==='trace'&&tool==='brush')cover(p,p)}
@@ -761,17 +768,24 @@ function segTo(p){if(p.p>0)S.lp=p.p;const l=S.last,d=Math.hypot(p.x-l.x,p.y-l.y)
  const w=widthOf(p,S.tool,S.brush),m={x:(l.x+p.x)/2,y:(l.y+p.y)/2};
  if(S.tool==='eraser')curve(S.mid,l,m,(l.w+w)/2);else bSeg(S.mid,l,m,(l.w+w)/2);
  if(st.mode==='trace'&&S.tool==='brush')cover(l,p);S.mid=m;S.last={x:p.x,y:p.y,w}}
+/* 획마다 처음 30번의 화면 갱신 간격을 잰다(펜 신호와 상관없이 화면 갱신마다 한 번).
+   두 획 연달아 30번/초 수준이면 하루에 한 번만 알려 준다. 사파리는 저전력 모드에서 이렇게 낮추고,
+   iPadOS 27.2.1의 60Hz 아이패드 에어에서는 'Prefer Page Rendering Updates near 60fps'를 꺼도 이렇게 됐다 */
+let fpsLast=0,fpsOn=false,slowN=0,slowSaid=false;const fpsIv=[];
+function fpsTick(ts){if(!S||fpsIv.length>=30){fpsOn=false;return}if(fpsLast&&ts-fpsLast<120)fpsIv.push(ts-fpsLast);fpsLast=ts;requestAnimationFrame(fpsTick)}
+function slowCheck(){if(slowSaid||fpsIv.length<20)return;const a=fpsIv.slice().sort((x,y)=>x-y),med=a[a.length>>1];slowN=med>=26?slowN+1:0;if(slowN<2)return;slowSaid=true;
+ const d=new Date().toDateString();if(LS.get('slowDay','')===d)return;LS.set('slowDay',d);toast('화면이 1초에 30번만 바뀌고 있어요 · 저전력 모드와 사파리 실험 기능의 60fps 설정을 확인해 주세요',7000)}
 function enqueue(p){Q.push(p);if(!qOn){qOn=true;requestAnimationFrame(pump)}}
-function pump(){qOn=false;if(!S){Q.length=0;return}if(S.tool==='brush'){S.tail=S.pred;S.pred=null}for(const p of Q){if(S.tool==='brush'){const k=p.pen?.75:.45;S.sm.x+=(p.x-S.sm.x)*k;S.sm.y+=(p.y-S.sm.y)*k;segTo(Object.assign({},p,{x:S.sm.x,y:S.sm.y}))}else segTo(p)}Q.length=0;if(S.tool!=='eraser')flushView()}
+function pump(){qOn=false;if(!S){Q.length=0;return}if(S.tool==='brush'){S.tail=S.pred;S.pred=null}for(const p of Q){if(S.tool==='brush'){const k=p.pen?.75:.45;S.sm.x+=(p.x-S.sm.x)*k;S.sm.y+=(p.y-S.sm.y)*k;segTo(Object.assign({},p,{x:S.sm.x,y:S.sm.y}))}else segTo(p)}Q.length=0;if(S.tool==='eraser')eraseFlush();else flushView()}
 function strokeEnd(raw){if(!S)return;S.pred=null;pump();S.tail=null;if(S.tool==='brush'&&raw){if(!(raw.p>0))raw.p=S.lp||.5;segTo(raw)}
  const l=S.last;if(S.tool==='eraser')curve(S.mid,l,l,l.w);else if(S.tool==='brush')bSeg(S.mid,l,l,l.w);
- if(S.tool!=='eraser')flushView();
+ if(S.tool==='eraser')eraseFlush();else flushView();
  const x0=Math.max(0,S.x0),y0=Math.max(0,S.y0),x1=Math.min(W,S.x1),y1=Math.min(H,S.y1),w=x1-x0,h=y1-y0;
  if(w>0&&h>0){if(S.tool!=='eraser'){const before=copyRect(cvP,x0,y0,w,h);pc.save();pc.globalAlpha=S.bp.a;pc.drawImage(cvV,x0,y0,w,h,x0,y0,w,h);pc.restore();vc.clearRect(x0,y0,w,h);hc.clearRect(x0,y0,w,h);pushUndo(x0,y0,before)}
   else{ensureSnap(x0,y0,x1,y1);pushUndo(x0,y0,copyRect(snap,x0,y0,w,h))}}
- cvV.style.opacity=1;S=null;markDirty()}
+ cvV.style.opacity=1;S=null;markDirty();slowCheck()}
 function cancelStroke(){Q.length=0;if(!S)return;const x0=Math.max(0,S.x0),y0=Math.max(0,S.y0),x1=Math.min(W,S.x1),y1=Math.min(H,S.y1),w=x1-x0,h=y1-y0;
- if(w>0&&h>0){if(S.tool==='eraser'){ensureSnap(x0,y0,x1,y1);pc.clearRect(x0,y0,w,h);pc.drawImage(snap,x0,y0,w,h,x0,y0,w,h)}else{vc.clearRect(x0,y0,w,h);hc.clearRect(x0,y0,w,h);if(S.tailB)vc.clearRect(S.tailB[0],S.tailB[1],S.tailB[2]-S.tailB[0],S.tailB[3]-S.tailB[1])}}cvV.style.opacity=1;dirtyB=null;S=null}
+ if(w>0&&h>0){if(S.tool==='eraser'){hc.clearRect(x0,y0,w,h);ensureSnap(x0,y0,x1,y1);pc.clearRect(x0,y0,w,h);pc.drawImage(snap,x0,y0,w,h,x0,y0,w,h)}else{vc.clearRect(x0,y0,w,h);hc.clearRect(x0,y0,w,h);if(S.tailB)vc.clearRect(S.tailB[0],S.tailB[1],S.tailB[2]-S.tailB[0],S.tailB[3]-S.tailB[1])}}cvV.style.opacity=1;dirtyB=null;S=null}
 
 /* ---------- 따라 그리기 별 ---------- */
 const TH=[.3,.6,.85];let shown=0;
