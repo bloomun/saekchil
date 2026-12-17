@@ -1,6 +1,6 @@
 // 색칠 놀이터: 앱 파일을 기기에 보관해 인터넷 없이도 열리게 한다.
 // 파일을 고쳐 올리면 다음 실행 때 새 파일을 받아 두고, 그다음 실행부터 바뀐다.
-const V = 'saekchil-v1';
+const V = 'saekchil-v2';
 const FONTS = 'saekchil-fonts';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
