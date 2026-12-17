@@ -47,6 +47,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor"/></symbol>
 <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 7.6-1.7"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.2a2 2 0 0 1 2-2h3.6a2 2 0 0 1 1.5.7l1.2 1.4h6.7a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 10h17"/></symbol>
 <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
 <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 15.5l-5.3-5.3L6.5 19"/></symbol>
 <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.4l2.65 5.4 5.95.86-4.3 4.2 1.02 5.92L12 17l-5.32 2.78 1.02-5.92-4.3-4.2 5.95-.86z"/></symbol>
@@ -222,9 +223,22 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .card img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:16px;pointer-events:none}
 .card.hold{transform:scale(.96)}
 .note{margin:0;padding:0 24px 16px;font-size:14px;color:var(--soft)}
+.fbar{flex:none;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px max(24px,env(safe-area-inset-right)) 16px max(24px,env(safe-area-inset-left));margin-bottom:-8px}
+.fbar::-webkit-scrollbar{display:none}
+.fchip{flex:none;display:flex;align-items:center;gap:8px;height:46px;padding:0 16px 0 6px;border:0;border-radius:999px;background:var(--solid);box-shadow:0 0 0 1px var(--line),0 2px 6px var(--shc);color:var(--ink);font-size:16px;white-space:nowrap;transition:transform .15s,background .2s,color .2s}
+.fchip svg.i{width:20px;height:20px;margin-left:8px}
+.fchip .fcov{display:block;width:34px;height:34px;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 0 0 1px var(--line);pointer-events:none}
+.fchip small{font-size:13px;color:var(--soft)}
+.fchip[aria-pressed=true]{background:var(--ink);color:var(--solid);box-shadow:0 2px 6px var(--shc)}
+.fchip[aria-pressed=true] small{color:inherit;opacity:.65}
+.fchip.new{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--soft)}
+.fchip.hold{transform:scale(.95)}
+@media (max-width:560px){#home h1{font-size:24px}.add small{display:none}.add{padding:0 14px 0 10px}.hbar{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}.fbar{padding-left:max(16px,env(safe-area-inset-left))}.gal{gap:14px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}}
+.empty{grid-column:1/-1;margin:48px auto;max-width:460px;text-align:center;color:var(--soft);font-size:16px;line-height:1.7}
 </style>
 <main id="home" hidden>
 <header class="hbar"><h1>색칠 놀이터</h1><span class="grow"></span><button type="button" class="add glass" id="bAdd"><svg class="i"><use href="#i-plus"/></svg>도안 추가 <small>어른이 꾹</small><i></i></button></header>
+<nav class="fbar" id="fbar" aria-label="폴더"></nav>
 <div class="gal" id="gal"></div>
 <p class="note" id="homeNote"></p>
 </main>
@@ -248,6 +262,14 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .ctl label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:16px}
 .ctl input[type=range]{width:100%;height:36px;accent-color:var(--accent)}
 .ctl input[type=text]{width:100%;height:48px;padding:0 14px;border:0;border-radius:14px;background:var(--well);color:var(--ink);font:16px/1 "Gowun Dodum",system-ui,sans-serif;-webkit-user-select:text;user-select:text}
+.ctl select{width:100%;height:48px;padding:0 40px 0 14px;border:0;border-radius:14px;color:var(--ink);font:16px/1 "Gowun Dodum",system-ui,sans-serif;-webkit-appearance:none;appearance:none;background:var(--well) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5' fill='none' stroke='%238a8290' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 12px center/20px no-repeat}
+.fsec{margin-top:6px}.fsec .lbl{margin:0 0 8px;font-size:15px;color:var(--soft)}
+.fpick{display:flex;flex-wrap:wrap;gap:8px}
+.fpick button{display:flex;align-items:center;gap:6px;height:42px;padding:0 16px 0 12px;border:0;border-radius:999px;background:var(--well);color:var(--ink);font-size:16px}
+.fpick button svg.i{width:20px;height:20px}
+.fpick button[aria-pressed=true]{background:var(--ink);color:var(--solid)}
+.fpick button.out{padding:0 16px;background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--soft)}
+.fnone{margin:0;font-size:15px}
 .chk{justify-content:flex-start!important}
 .chk input{width:22px;height:22px;accent-color:var(--accent);flex:none}
 .seg2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:3px;border-radius:999px;background:var(--well)}
@@ -284,6 +306,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
    <p id="tuneTip">한 색이 선을 넘어 번지면 '틈 메우기'를 올리고, 잡티가 많으면 감도를 내리세요.</p>
    <label for="tName">이름</label>
    <input type="text" id="tName" maxlength="20" placeholder="예: 책 12쪽" autocomplete="off">
+   <div class="ctl" id="tFolderBox"><label for="tFolder">넣을 폴더</label><select id="tFolder"></select></div>
   </div>
  </div>
  <div class="row"><button type="button" class="btn" id="aCancel">닫기</button><button type="button" class="btn pri" id="aSave" hidden>도안으로 저장</button></div>
@@ -291,7 +314,13 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 </div>
 <div class="dlg" id="dCard" hidden role="dialog" aria-modal="true" aria-labelledby="cardH">
 <div class="box"><h2 id="cardH"></h2><p>어른용 메뉴입니다.</p>
+ <div class="fsec"><p class="lbl">폴더로 옮기기</p><div class="fpick" id="cFolders"></div></div>
  <div class="row"><button class="btn" id="cClose" type="button">닫기</button><button class="btn" id="cReset" type="button">색칠 지우기</button><button class="btn warn" id="cDel" type="button">도안 삭제</button></div>
+</div></div>
+<div class="dlg" id="dFolder" hidden role="dialog" aria-modal="true" aria-labelledby="fH">
+<div class="box"><h2 id="fH">새 폴더</h2>
+ <div class="ctl"><label for="fName">폴더 이름</label><input type="text" id="fName" maxlength="16" placeholder="예: 좋아하는 캐릭터" autocomplete="off"></div>
+ <div class="row"><button class="btn warn" id="fDel" type="button" hidden>폴더 지우기</button><span class="grow"></span><button class="btn" id="fCancel" type="button">닫기</button><button class="btn pri" id="fOk" type="button">만들기</button></div>
 </div></div>
 <div class="dlg" id="dAsk" hidden role="dialog" aria-modal="true" aria-labelledby="askH">
 <div class="box"><h2 id="askH"></h2><div class="row"><button class="btn" id="askNo" type="button">아니요</button><button class="btn pri" id="askYes" type="button">네</button></div></div></div>
@@ -856,22 +885,59 @@ function hold(el,ms,onLong,onShort,onKey){let t=0,fired=false,down=false,sx=0,sy
  el.addEventListener('pointerup',()=>{const was=down&&!fired;end();if(was&&onShort)onShort()});
  el.addEventListener('pointercancel',end);el.addEventListener('pointerleave',end);
  el.addEventListener('click',e=>{if(e.detail===0)onKey()})}
+/* ---------- 폴더 (이 기기에만 저장) ---------- */
+let FOL=LS.get('folders',[]);if(!Array.isArray(FOL))FOL=[];FOL=FOL.filter(f=>f&&typeof f.id==='string'&&typeof f.name==='string');
+let FMAP=LS.get('fmap',{});if(!FMAP||typeof FMAP!=='object'||Array.isArray(FMAP))FMAP={};
+let curF=LS.get('folder','all');
+const saveF=()=>{LS.set('folders',FOL);LS.set('fmap',FMAP)};
+const folderOf=id=>{const f=FMAP[id];return f&&FOL.some(q=>q.id===f)?f:null};
+const setF=id=>{curF=id;LS.set('folder',id);renderHome()};
+function renderFolders(all,thumbOf){const fb=$('fbar');fb.textContent='';const cnt={};for(const it of all){const f=folderOf(it.id);if(f)cnt[f]=(cnt[f]||0)+1}
+ const chip=(id,label,n,cover)=>{const b=document.createElement('button');b.type='button';b.className='fchip';b.setAttribute('aria-pressed',curF===id);
+  if(cover){const im=document.createElement('img');im.className='fcov';im.alt='';im.draggable=false;im.src=cover;b.append(im)}else b.insertAdjacentHTML('beforeend',`<svg class="i"><use href="#${id==='all'?'i-grid':'i-folder'}"/></svg>`);
+  const s=document.createElement('span');s.textContent=label;const m=document.createElement('small');m.textContent=n;b.append(s,m);return b};
+ const a=chip('all','전체',all.length,null);a.addEventListener('click',()=>setF('all'));fb.append(a);
+ for(const f of FOL){const first=all.find(it=>folderOf(it.id)===f.id),b=chip(f.id,f.name,cnt[f.id]||0,first?thumbOf(first):null);b.setAttribute('aria-label',`${f.name} 폴더, 도안 ${cnt[f.id]||0}개`);
+  hold(b,750,()=>folderDlg(f),()=>setF(f.id),()=>setF(f.id));fb.append(b)}
+ const nb=document.createElement('button');nb.type='button';nb.className='fchip new';nb.innerHTML='<svg class="i"><use href="#i-plus"/></svg><span>새 폴더</span>';
+ hold(nb,900,()=>folderDlg(null),()=>toast('어른이 꾹 눌러 주세요'),()=>folderDlg(null));fb.append(nb)}
+let fEdit=null;
+function folderDlg(f){fEdit=f;$('fH').textContent=f?'폴더 고치기':'새 폴더';$('fName').value=f?f.name:'';$('fDel').hidden=!f;$('fOk').textContent=f?'저장':'만들기';$('dFolder').hidden=false;setTimeout(()=>{try{$('fName').focus()}catch(e){}},60)}
+$('fCancel').addEventListener('click',()=>{$('dFolder').hidden=true});
+$('fOk').addEventListener('click',()=>{const n=$('fName').value.trim();if(!n){toast('폴더 이름을 적어 주세요');return}
+ if(fEdit)fEdit.name=n;else{const id='f'+Date.now().toString(36);FOL.push({id,name:n,created:Date.now()});curF=id;LS.set('folder',id)}
+ saveF();$('dFolder').hidden=true;renderHome()});
+$('fName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('fOk').click()}});
+$('fDel').addEventListener('click',async()=>{const f=fEdit;if(!f)return;$('dFolder').hidden=true;
+ if(!await ask(`'${f.name}' 폴더를 지울까요? 안의 도안은 지워지지 않고 '전체'에 그대로 남습니다.`,'폴더 지우기'))return;
+ FOL=FOL.filter(q=>q.id!==f.id);for(const k of Object.keys(FMAP))if(FMAP[k]===f.id)delete FMAP[k];if(curF===f.id){curF='all';LS.set('folder','all')}saveF();renderHome()});
 let urls=[];
 async function renderHome(){for(const u of urls)URL.revokeObjectURL(u);urls=[];
  const imp=(await dbAll('pics')).sort((a,b)=>b.created-a.created),prog=new Map((await dbAll('prog')).map(p=>[p.id,p])),gal=$('gal');gal.textContent='';
- for(const it of[...imp,...SAMPLES]){const b=document.createElement('button');b.type='button';b.className='card';const im=document.createElement('img');im.alt='';im.draggable=false;
-  const pr=prog.get(it.id),bl=(pr&&pr.thumb)||it.thumb;if(bl){const u=URL.createObjectURL(bl);urls.push(u);im.src=u}else im.src=svgURL(it);
-  const s=document.createElement('span');s.textContent=it.name;b.append(im,s);hold(b,750,()=>cardMenu(it,!!pr),()=>openPic(it.id),()=>openPic(it.id));gal.append(b)}
- $('homeNote').textContent=dbOK?'그림을 꾹 누르면 어른용 메뉴(색칠 지우기·도안 삭제)가 열립니다.':'지금 화면에서는 기기 저장이 막혀 있어, 창을 닫으면 불러온 도안과 색칠이 사라집니다. 사파리에서 홈 화면에 추가해 쓰면 저장됩니다.'}
+ const all=[...imp,...SAMPLES];if(curF!=='all'&&!FOL.some(f=>f.id===curF))curF='all';
+ const thumbOf=it=>{const pr=prog.get(it.id),bl=(pr&&pr.thumb)||it.thumb;if(bl){const u=URL.createObjectURL(bl);urls.push(u);return u}return svgURL(it)};
+ renderFolders(all,thumbOf);
+ const list=curF==='all'?all:all.filter(it=>folderOf(it.id)===curF);
+ for(const it of list){const b=document.createElement('button');b.type='button';b.className='card';const im=document.createElement('img');im.alt='';im.draggable=false;im.src=thumbOf(it);
+  const pr=prog.get(it.id),s=document.createElement('span');s.textContent=it.name;b.append(im,s);hold(b,750,()=>cardMenu(it,!!pr),()=>openPic(it.id),()=>openPic(it.id));gal.append(b)}
+ if(!list.length){const e=document.createElement('p');e.className='empty';const f=FOL.find(q=>q.id===curF);e.textContent=`'${f?f.name:''}' 폴더가 비어 있어요. 이 폴더를 연 채로 '도안 추가'를 하면 여기에 들어오고, 다른 그림은 꾹 눌러 이 폴더로 옮길 수 있어요.`;gal.append(e)}
+ $('homeNote').textContent=dbOK?'그림을 꾹 누르면 폴더 옮기기·색칠 지우기·도안 삭제, 폴더를 꾹 누르면 이름 바꾸기·지우기 메뉴가 열립니다(어른용).':'지금 화면에서는 기기 저장이 막혀 있어, 창을 닫으면 불러온 도안과 색칠이 사라집니다. 사파리에서 홈 화면에 추가해 쓰면 저장됩니다.'}
 function cardMenu(it,hasProg){$('cardH').textContent=it.name;$('cReset').hidden=!hasProg;$('cDel').hidden=it.kind!=='import';$('dCard').hidden=false;
+ const cf=$('cFolders'),inF=folderOf(it.id);cf.textContent='';
+ if(!FOL.length)cf.innerHTML="<p class='fnone'>폴더가 아직 없어요. 위쪽의 '새 폴더'를 꾹 눌러 만들 수 있어요.</p>";
+ else{for(const f of FOL){const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',inF===f.id);b.innerHTML='<svg class="i"><use href="#i-folder"/></svg>';const sp=document.createElement('span');sp.textContent=f.name;b.append(sp);
+   b.onclick=()=>{FMAP[it.id]=f.id;saveF();$('dCard').hidden=true;toast(`'${f.name}' 폴더에 넣었어요`);renderHome()};cf.append(b)}
+  if(inF){const b=document.createElement('button');b.type='button';b.className='out';b.textContent='폴더에서 빼기';b.onclick=()=>{delete FMAP[it.id];saveF();$('dCard').hidden=true;toast('폴더에서 뺐어요');renderHome()};cf.append(b)}}
  $('cReset').onclick=async()=>{$('dCard').hidden=true;if(await ask('색칠한 것을 지우고 빈 도안으로 돌릴까요?','지우기')){await dbDel('prog',it.id);renderHome()}};
- $('cDel').onclick=async()=>{$('dCard').hidden=true;if(await ask('이 도안을 지울까요? 되돌릴 수 없습니다.','지우기')){await dbDel('pics',it.id);await dbDel('prog',it.id);if(cur&&cur.id===it.id){cur=null;LS.set('last','s-heart')}renderHome()}}}
+ $('cDel').onclick=async()=>{$('dCard').hidden=true;if(await ask('이 도안을 지울까요? 되돌릴 수 없습니다.','지우기')){await dbDel('pics',it.id);await dbDel('prog',it.id);if(FMAP[it.id]){delete FMAP[it.id];saveF()}if(cur&&cur.id===it.id){cur=null;LS.set('last','s-heart')}renderHome()}}}
 $('cClose').addEventListener('click',()=>{$('dCard').hidden=true});
 $('bHome').addEventListener('click',async()=>{await saveNow();await renderHome();show('home')});
 
 /* ---------- 도안 추가 (어른용) ---------- */
 let addImg=null,kind='line';
-function openAdd(){addImg=null;$('addPick').hidden=false;$('addTune').hidden=true;$('aSave').hidden=true;$('cFinger').checked=st.finger;$('addNote').textContent=dbOK?'':'지금 화면에서는 기기 저장이 막혀 있어 창을 닫으면 도안이 사라집니다.';$('dAdd').hidden=false}
+function fillFolderSelect(){const tf=$('tFolder');tf.textContent='';const o0=document.createElement('option');o0.value='';o0.textContent='폴더에 넣지 않기';tf.append(o0);
+ for(const f of FOL){const o=document.createElement('option');o.value=f.id;o.textContent=f.name;tf.append(o)}tf.value=curF!=='all'&&FOL.some(f=>f.id===curF)?curF:'';$('tFolderBox').hidden=!FOL.length}
+function openAdd(){addImg=null;fillFolderSelect();$('addPick').hidden=false;$('addTune').hidden=true;$('aSave').hidden=true;$('cFinger').checked=st.finger;$('addNote').textContent=dbOK?'':'지금 화면에서는 기기 저장이 막혀 있어 창을 닫으면 도안이 사라집니다.';$('dAdd').hidden=false}
 hold($('bAdd'),900,openAdd,()=>toast('어른이 꾹 눌러 주세요'),openAdd);
 $('aCancel').addEventListener('click',()=>{$('dAdd').hidden=true;addImg=null});
 $('cFinger').addEventListener('change',e=>{st.finger=e.target.checked;LS.set('finger',st.finger)});
@@ -890,11 +956,12 @@ function preview(){if(!addImg)return;const iw=addImg.width,ih=addImg.height,k=10
  if($('cRegions').checked){const g=+$('rGap').value,rg=regions(m,w,h,g?Math.max(1,Math.round(g/2)):0);for(let i=0;i<w*h;i++){const L=rg.lab[i];u[i]=L<0?0xffffffff:PAST[L%PAST.length]}n=`칸 ${rg.n}개`}else u.fill(0xffffffff);
  if(kind==='asis'){x.putImageData(out,0,0);x.globalCompositeOperation='multiply';x.drawImage(addImg,0,0,w,h);x.globalCompositeOperation='source-over'}
  else{const ink=pack(29,29,31);for(let i=0;i<w*h;i++)if(m[i])u[i]=ink;x.putImageData(out,0,0)}$('oN').textContent=n}
-$('aSave').addEventListener('click',async()=>{if(!addImg)return;const img=addImg,name=$('tName').value.trim(),sens=+$('rSens').value,gap=+$('rGap').value;$('dAdd').hidden=true;busy(true,'도안 만드는 중…');await frame();
+$('aSave').addEventListener('click',async()=>{if(!addImg)return;const fid=$('tFolder').value,img=addImg,name=$('tName').value.trim(),sens=+$('rSens').value,gap=+$('rGap').value;$('dAdd').hidden=true;busy(true,'도안 만드는 중…');await frame();
  try{const k=2048/Math.max(img.width,img.height),w=Math.round(img.width*k),h=Math.round(img.height*k),c=mkC(w,h),x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
   const asis=kind==='asis',dd=x.getImageData(0,0,w,h).data,lcv=asis?inkLayer(dd,w,h):maskToCanvas(toMask(dd,w,h,sens),w,h),line=await toBlob(lcv,'image/png');
   const tk=360/Math.max(w,h),t2=mkC(Math.round(w*tk),Math.round(h*tk)),tx=t2.getContext('2d');tx.fillStyle='#fff';tx.fillRect(0,0,t2.width,t2.height);tx.drawImage(lcv,0,0,t2.width,t2.height);const th=await toBlob(t2,'image/jpeg',.85);
-  const n=(await dbAll('pics')).length,ok=!!line&&await dbPut('pics',Object.assign({id:'p'+Date.now().toString(36),name:name||`새 도안 ${n+1}`,kind:'import',w,h,gap,line,thumb:th,created:Date.now()},asis?{mode:'asis',lth:256-ASIS[clamp(sens,1,5)-1]}:{}));
+  const n=(await dbAll('pics')).length,nid='p'+Date.now().toString(36),ok=!!line&&await dbPut('pics',Object.assign({id:nid,name:name||`새 도안 ${n+1}`,kind:'import',w,h,gap,line,thumb:th,created:Date.now()},asis?{mode:'asis',lth:256-ASIS[clamp(sens,1,5)-1]}:{}));
+  if(ok&&fid&&FOL.some(f=>f.id===fid)){FMAP[nid]=fid;saveF()}
   addImg=null;await renderHome();toast(ok?'도안을 저장했어요':'이 화면에서는 저장되지 않아요 (창을 닫으면 사라짐)')}catch(e){console.error(e);toast('도안을 만들지 못했어요')}
  busy(false)});
 
