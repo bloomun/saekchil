@@ -70,6 +70,9 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 <filter id="f-glow" x="-30%" y="-90%" width="160%" height="280%"><feGaussianBlur stdDeviation="2"/></filter>
 </defs>
 <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 16v2.5A1.5 1.5 0 0 0 6 20h12a1.5 1.5 0 0 0 1.5-1.5V16"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15V4"/><path d="M7.5 8.5 12 4l4.5 4.5"/><path d="M4.5 16v2.5A1.5 1.5 0 0 0 6 20h12a1.5 1.5 0 0 0 1.5-1.5V16"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="4.5" rx="1.3"/><path d="M5 9v9.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M10 12.5h4"/></symbol>
+<symbol id="i-done" viewBox="0 0 24 24"><path d="M7.5 4.5h9v4.3a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 6.3H5.2a2.3 2.3 0 0 0 2.6 4M16.5 6.3h2.3a2.3 2.3 0 0 1-2.6 4"/><path d="M12 13.3v3.2M8.5 19.8h7M10 19.8l.6-3.3h2.8l.6 3.3"/></symbol>
 </svg>
 
 <style>
@@ -181,7 +184,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
  <div class="tr">
   <button class="fab glass" id="bFit" type="button" hidden aria-label="화면에 맞추기" title="화면에 맞추기"><svg class="i"><use href="#i-fit"/></svg></button>
   <div class="pill glass"><button id="bUndo" type="button" disabled aria-label="되돌리기" title="되돌리기"><svg class="i"><use href="#i-undo"/></svg></button><button id="bRedo" type="button" disabled aria-label="다시 하기" title="다시 하기"><svg class="i"><use href="#i-redo"/></svg></button></div>
-  <button class="fab glass" id="bSave" type="button" aria-label="사진으로 저장" title="사진으로 저장"><svg class="i"><use href="#i-save"/></svg></button>
+  <button class="fab glass" id="bSave" type="button" aria-label="다 칠했어요" title="다 칠했어요"><svg class="i"><use href="#i-done"/></svg></button>
   <button class="fab glass" id="bNew" type="button" aria-label="처음부터" title="처음부터"><svg class="i"><use href="#i-new"/></svg></button>
  </div>
 </header>
@@ -237,7 +240,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .empty{grid-column:1/-1;margin:48px auto;max-width:460px;text-align:center;color:var(--soft);font-size:16px;line-height:1.7}
 </style>
 <main id="home" hidden>
-<header class="hbar"><h1>색칠 놀이터</h1><span class="grow"></span><button type="button" class="add glass" id="bAdd"><svg class="i"><use href="#i-plus"/></svg>도안 추가 <small>어른이 꾹</small><i></i></button></header>
+<header class="hbar"><h1>색칠 놀이터</h1><span class="grow"></span><button type="button" class="add glass" id="bAdd"><svg class="i"><use href="#i-plus"/></svg>도안 추가 <small>어른이 꾹</small><i></i></button><button type="button" class="add glass" id="bBak" aria-label="백업, 어른이 꾹"><svg class="i"><use href="#i-box"/></svg><span class="lb">백업</span> <small>어른이 꾹</small><i></i></button></header>
 <nav class="fbar" id="fbar" aria-label="폴더"></nav>
 <div class="gal" id="gal"></div>
 <p class="note" id="homeNote"></p>
@@ -325,8 +328,19 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 <div class="dlg" id="dAsk" hidden role="dialog" aria-modal="true" aria-labelledby="askH">
 <div class="box"><h2 id="askH"></h2><div class="row"><button class="btn" id="askNo" type="button">아니요</button><button class="btn pri" id="askYes" type="button">네</button></div></div></div>
 <div class="dlg" id="dSave" hidden role="dialog" aria-modal="true" aria-labelledby="saveH">
-<div class="box wide"><h2 id="saveH">다 그렸어요!</h2><img class="art" id="artImg" alt="색칠한 그림"><p>그림을 꾹 누르면 '사진 앱에 저장'을 고를 수 있습니다.</p>
-<div class="row"><button class="btn" id="sClose" type="button">닫기</button><button class="btn pri" id="sFile" type="button" hidden><svg class="i"><use href="#i-dl"/></svg>파일로 저장</button></div></div></div>
+<div class="box wide"><h2 id="saveH">다 칠했어요!</h2><img class="art" id="artImg" alt="완성한 그림"><p>'내 작품에 넣기'를 누르면 이 그림은 홈 화면의 '내 작품'에 따로 모이고, 도안은 새 종이가 됩니다. 그림을 꾹 누르면 '사진 앱에 저장'을 고를 수 있습니다.</p>
+<div class="row"><button class="btn" id="sClose" type="button">계속 칠하기</button><button class="btn" id="sFile" type="button" hidden><svg class="i"><use href="#i-dl"/></svg>파일로 저장</button><button class="btn pri" id="sKeep" type="button"><svg class="i"><use href="#i-done"/></svg>내 작품에 넣기</button></div></div></div>
+<div class="dlg" id="dWork" hidden role="dialog" aria-modal="true" aria-labelledby="wkH">
+<div class="box wide"><h2 id="wkH"></h2><img class="art" id="wkImg" alt="내 작품"><p id="wkSub"></p>
+<div class="row"><button class="btn warn hb" id="wkDel" type="button">지우기 <small>어른이 꾹</small><i></i></button><span class="grow"></span><button class="btn" id="wkClose" type="button">닫기</button><button class="btn pri" id="wkSave" type="button" hidden><svg class="i"><use href="#i-dl"/></svg>파일로 저장</button></div></div></div>
+<div class="dlg" id="dBak" hidden role="dialog" aria-modal="true" aria-labelledby="bakH">
+<div class="box"><h2 id="bakH">백업</h2><p id="bakInfo" class="pre"></p>
+ <div class="bkgrid"><button class="big" id="bkMake" type="button"><svg class="i"><use href="#i-dl"/></svg>백업 파일 만들기</button><button class="big alt" id="bkLoad" type="button"><svg class="i"><use href="#i-up"/></svg>백업 불러오기</button></div>
+ <div class="bkready" id="bkReady" hidden><p id="bkSum"></p><button class="btn pri" id="bkSave" type="button"><svg class="i"><use href="#i-dl"/></svg>파일로 저장</button></div>
+ <p class="sm">공유 화면에서 '파일에 저장'을 골라 iCloud Drive에 두면 아이패드를 바꿔도 남습니다. 불러오기는 지금 있는 것을 지우지 않고 없는 것만 더하며, 같은 도안의 색칠이 양쪽에 있으면 더 최근 것을 남깁니다.</p>
+ <div class="row"><button class="btn" id="bkClose" type="button">닫기</button></div>
+ <input type="file" id="bkFile" accept=".zip,application/zip" hidden>
+</div></div>
 
 <style>
 .busy{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:14px;background:color-mix(in srgb,var(--bg) 70%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:18px;color:var(--soft)}
@@ -337,6 +351,21 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .party i{position:absolute;top:-24px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards}
 .party b{font-weight:400;font-size:clamp(40px,8vw,84px);color:#fff;text-shadow:0 3px 0 #d02f74,0 10px 30px rgba(0,0,0,.22);animation:pop 1s}
 @keyframes fall{to{transform:translateY(110vh) rotate(var(--r,360deg))}}
+.pre{white-space:pre-line}
+#dAsk{z-index:25}
+.bkgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 10px}
+button.big{width:100%;border:0;font-family:inherit}
+.big.alt{background:var(--well);color:var(--ink)}
+.bkready{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px;padding:12px 14px 12px 18px;border-radius:18px;background:var(--well)}
+.box .bkready p{margin:0;color:var(--ink)}
+.bkready .btn{flex:none;white-space:nowrap}
+.box p.sm{font-size:14px;line-height:1.55}
+.btn small{font-size:13px;opacity:.8}
+.btn.hb{position:relative;overflow:hidden}
+.btn.hb i{position:absolute;left:0;bottom:0;width:100%;height:3px;background:rgba(255,255,255,.9);transform:scaleX(0);transform-origin:left}
+.btn.hb.hold i{transform:scaleX(1);transition:transform .9s linear}
+.card small{display:block;margin-top:2px;font-size:13px;color:var(--soft)}
+@media (max-width:560px){.bkgrid{grid-template-columns:1fr}.add .lb{display:none}#bBak small{display:none}}
 </style>
 <div class="busy" id="busy"><div class="spin"></div><p id="busyTxt">그림 준비 중…</p></div>
 <div id="toast" hidden role="status"></div>
@@ -394,12 +423,13 @@ const svgURL=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xml
 function drawSample(x,s,w,h){x.save();x.scale(w/s.w,h/s.h);x.lineWidth=7;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#1d1d1f';for(const d of s.d)x.stroke(new Path2D(d));x.restore()}
 
 /* ---------- 이 기기 안에만 저장 ---------- */
-const mem={pics:new Map(),prog:new Map()};
+const mem={pics:new Map(),prog:new Map(),works:new Map()};
 let dbOK=false;
+/* 2판: 다 칠한 그림을 모으는 works 칸을 더한다(있던 pics·prog는 그대로). 다른 창이 옛 판을 붙잡고 있으면 5초까지 기다린다 */
 const dbp=new Promise(res=>{let done=false;const fin=v=>{if(!done){done=true;res(v)}};
- try{const rq=indexedDB.open('saekchil-noriteo',1);
-  rq.onupgradeneeded=()=>{const d=rq.result;for(const n of['pics','prog'])if(!d.objectStoreNames.contains(n))d.createObjectStore(n,{keyPath:'id'})};
-  rq.onsuccess=()=>{dbOK=true;fin(rq.result)};rq.onerror=()=>fin(null);rq.onblocked=()=>fin(null)}catch(e){fin(null)}
+ try{const rq=indexedDB.open('saekchil-noriteo',2);
+  rq.onupgradeneeded=()=>{const d=rq.result;for(const n of['pics','prog','works'])if(!d.objectStoreNames.contains(n))d.createObjectStore(n,{keyPath:'id'})};
+  rq.onsuccess=()=>{const d=rq.result;d.onversionchange=()=>{try{d.close()}catch(e){}};dbOK=true;fin(d)};rq.onerror=()=>fin(null)}catch(e){fin(null)}
  setTimeout(()=>fin(null),5000)});
 const idb=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
 async function dbGet(n,id){if(mem[n].has(id))return mem[n].get(id);const d=await dbp;if(!d)return undefined;try{return await idb(d.transaction(n).objectStore(n).get(id))}catch(e){return undefined}}
@@ -800,9 +830,9 @@ function updStars(anim){const on=st.mode==='trace'&&G&&G.total>0;$('prog').hidde
 let AC=null;
 function ensureAudio(){try{if(!AC){const A=window.AudioContext||window.webkitAudioContext;if(A)AC=new A()}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{})}catch(e){}}
 function chime(n){try{if(!AC||AC.state!=='running')return;const t=AC.currentTime;[784,988,1175,1568].slice(0,n+1).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),s=t+i*.09;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.18,s+.015);g.gain.exponentialRampToValueAtTime(.001,s+.35);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+.4)})}catch(e){}}
-function party(){const p=$('party');p.textContent='';p.hidden=false;const cols=['#ff4fa3','#ffd23f','#5cc8ff','#8b5cf6','#2ecc71','#ff9a1f'];
+function party(txt){const p=$('party');p.textContent='';p.hidden=false;const cols=['#ff4fa3','#ffd23f','#5cc8ff','#8b5cf6','#2ecc71','#ff9a1f'];
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let i=0;i<70;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.background=cols[i%cols.length];s.style.animationDelay=Math.random()*.6+'s';s.style.animationDuration=1.8+Math.random()*1.2+'s';s.style.setProperty('--r',(Math.random()*720-360)+'deg');p.append(s)}
- const b=document.createElement('b');b.textContent='참 잘했어요!';p.append(b);setTimeout(()=>{p.hidden=true;p.textContent=''},3200)}
+ const b=document.createElement('b');b.textContent=txt||'참 잘했어요!';p.append(b);setTimeout(()=>{p.hidden=true;p.textContent=''},3200)}
 
 /* ---------- 화면 맞춤·확대 ---------- */
 const V={s:1,x:0,y:0},FB={w:0,h:0,ox:0,oy:0};
@@ -915,15 +945,32 @@ function saveNow(now){clearTimeout(svT);if(!dirty||!cur||!W)return saving;if(!no
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveNow(true)});addEventListener('pagehide',()=>{saveNow(true)});
 function ask(msg,yes){return new Promise(res=>{$('askH').textContent=msg;$('askYes').textContent=yes||'네';$('dAsk').hidden=false;$('askYes').onclick=()=>{$('dAsk').hidden=true;res(true)};$('askNo').onclick=()=>{$('dAsk').hidden=true;res(false)}})}
 $('bNew').addEventListener('click',async()=>{if(!W||!await ask('처음부터 다시 칠할까요?','새로 하기'))return;pushUndo(0,0,copyRect(cvP,0,0,W,H));pc.clearRect(0,0,W,H);if(G){G.hit.fill(0);G.got=0}shown=0;refresh();markDirty()});
-let dl=null,artBlob=null,artURL='';
+let dl=null,artBlob=null,artURL='',artC=null;
 try{if(window.claude&&window.claude.use)Promise.resolve(window.claude.use('downloads')).then(v=>{dl=v||null},()=>{})}catch(e){}
-$('bSave').addEventListener('click',async()=>{if(!W)return;busy(true,'그림 만드는 중…');await frame();const c=mkC(W,H),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(cvP,0,0);x.globalAlpha=st.mode==='trace'?.28:1;x.drawImage(cvL,0,0);artBlob=await toBlob(c,'image/png');busy(false);if(!artBlob)return;
- if(artURL)URL.revokeObjectURL(artURL);artURL=URL.createObjectURL(artBlob);$('artImg').src=artURL;let share=false;try{share=!!(navigator.canShare&&navigator.canShare({files:[new File([artBlob],'a.png',{type:'image/png'})]}))}catch(e){}
- $('sFile').hidden=!(dl||share);$('dSave').hidden=false});
-$('sFile').addEventListener('click',async()=>{if(!artBlob)return;const d=new Date(),p=v=>String(v).padStart(2,'0'),fn=`색칠-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.png`;
- if(dl){try{await dl.save({filename:fn,data:artBlob});toast('저장했어요')}catch(e){toast(e&&e.code==='declined'?'저장을 취소했어요':'여기서는 파일 저장이 안 돼요')}return}
- try{await navigator.share({files:[new File([artBlob],fn,{type:'image/png'})]})}catch(e){}});
-$('sClose').addEventListener('click',()=>{$('dSave').hidden=true});
+const p2=v=>String(v).padStart(2,'0'),stampOf=t=>{const d=new Date(t);return`${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}-${p2(d.getHours())}${p2(d.getMinutes())}`};
+const safeName=s=>String(s||'').replace(/[^0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ ._-]/g,'').replace(/\s+/g,' ').trim().slice(0,30);
+function canShareFile(type,name){try{return!!(navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'],{type})],name,{type})]}))}catch(e){return false}}
+/* 파일 하나를 아이패드에 남긴다: 클로드 안에서는 내려받기, 사파리·홈 화면 앱에서는 공유 화면('파일에 저장'), 둘 다 안 되면 내려받기 링크 */
+async function saveBlob(blob,fn,type){if(dl){try{await dl.save({filename:fn,data:blob});return'ok'}catch(e){return e&&e.code==='declined'?'cancel':'fail'}}
+ const f=new File([blob],fn,{type});let can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){}
+ if(can){try{await navigator.share({files:[f]});return'ok'}catch(e){return e&&e.name==='AbortError'?'cancel':'fail'}}
+ try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);return'ok'}catch(e){return'fail'}}
+const dropArt=()=>{if(artC){relC(artC);artC=null}};
+$('bSave').addEventListener('click',async()=>{if(!W)return;busy(true,'그림 만드는 중…');await frame();dropArt();const c=mkC(W,H),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(cvP,0,0);x.globalAlpha=st.mode==='trace'?.28:1;x.drawImage(cvL,0,0);artBlob=await toBlob(c,'image/png');busy(false);if(!artBlob){relC(c);return}artC=c;
+ if(artURL)URL.revokeObjectURL(artURL);artURL=URL.createObjectURL(artBlob);$('artImg').src=artURL;$('saveH').textContent=st.mode==='trace'?'다 그렸어요!':'다 칠했어요!';
+ $('sFile').hidden=!(dl||canShareFile('image/png','a.png'));$('dSave').hidden=false});
+$('sFile').addEventListener('click',async()=>{if(!artBlob)return;const r=await saveBlob(artBlob,`색칠-${stampOf(Date.now())}.png`,'image/png');if(dl)toast(r==='ok'?'저장했어요':r==='cancel'?'저장을 취소했어요':'여기서는 파일 저장이 안 돼요')});
+$('sClose').addEventListener('click',()=>{$('dSave').hidden=true;dropArt()});
+/* 다 칠한 그림을 '내 작품'에 따로 넣고 도안은 새 종이로. 실수였다면 되돌리기로 칠하던 그림이 돌아온다(넣은 작품은 그대로 남는다) */
+$('sKeep').addEventListener('click',async()=>{if(!artC||!cur||!W)return;$('dSave').hidden=true;busy(true,'내 작품에 넣는 중…');await frame();
+ const c=artC;artC=null;let ok=false;
+ try{const k=360/Math.max(W,H),t=mkC(Math.max(1,Math.round(W*k)),Math.max(1,Math.round(H*k)));t.getContext('2d').drawImage(c,0,0,t.width,t.height);
+  const[img,th]=await Promise.all([toBlob(c,'image/jpeg',.92),toBlob(t,'image/jpeg',.85)]);relC(t);
+  if(img){const had=dbOK,id='w'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+   ok=await dbPut('works',{id,pic:cur.id,name:cur.name,mode:st.mode,stars:st.mode==='trace'?starCount():0,w:W,h:H,img,thumb:th,created:Date.now()})||!had;if(!ok)mem.works.delete(id)}}catch(e){console.error(e)}
+ relC(c);busy(false);
+ if(!ok){toast('저장 공간이 모자라 내 작품에 넣지 못했어요');return}
+ pushUndo(0,0,copyRect(cvP,0,0,W,H));pc.clearRect(0,0,W,H);if(G){G.hit.fill(0);G.got=0}shown=0;refresh();markDirty();ensureAudio();chime(3);party('내 작품에 넣었어요!')});
 
 /* ---------- 그림 고르기 ---------- */
 function hold(el,ms,onLong,onShort,onKey){let t=0,fired=false,down=false,sx=0,sy=0;const end=()=>{clearTimeout(t);el.classList.remove('hold');down=false};
@@ -939,11 +986,12 @@ let curF=LS.get('folder','all');
 const saveF=()=>{LS.set('folders',FOL);LS.set('fmap',FMAP)};
 const folderOf=id=>{const f=FMAP[id];return f&&FOL.some(q=>q.id===f)?f:null};
 const setF=id=>{curF=id;LS.set('folder',id);renderHome()};
-function renderFolders(all,thumbOf){const fb=$('fbar');fb.textContent='';const cnt={};for(const it of all){const f=folderOf(it.id);if(f)cnt[f]=(cnt[f]||0)+1}
+function renderFolders(all,thumbOf,works,workURL){const fb=$('fbar');fb.textContent='';const cnt={};for(const it of all){const f=folderOf(it.id);if(f)cnt[f]=(cnt[f]||0)+1}
  const chip=(id,label,n,cover)=>{const b=document.createElement('button');b.type='button';b.className='fchip';b.setAttribute('aria-pressed',curF===id);
-  if(cover){const im=document.createElement('img');im.className='fcov';im.alt='';im.draggable=false;im.src=cover;b.append(im)}else b.insertAdjacentHTML('beforeend',`<svg class="i"><use href="#${id==='all'?'i-grid':'i-folder'}"/></svg>`);
+  if(cover){const im=document.createElement('img');im.className='fcov';im.alt='';im.draggable=false;im.src=cover;b.append(im)}else b.insertAdjacentHTML('beforeend',`<svg class="i"><use href="#${id==='all'?'i-grid':id==='works'?'i-done':'i-folder'}"/></svg>`);
   const s=document.createElement('span');s.textContent=label;const m=document.createElement('small');m.textContent=n;b.append(s,m);return b};
  const a=chip('all','전체',all.length,null);a.addEventListener('click',()=>setF('all'));fb.append(a);
+ const wk=chip('works','내 작품',works.length,works.length?workURL(works[0]):null);wk.setAttribute('aria-label',`내 작품, ${works.length}개`);wk.addEventListener('click',()=>setF('works'));fb.append(wk);
  for(const f of FOL){const first=all.find(it=>folderOf(it.id)===f.id),b=chip(f.id,f.name,cnt[f.id]||0,first?thumbOf(first):null);b.setAttribute('aria-label',`${f.name} 폴더, 도안 ${cnt[f.id]||0}개`);
   hold(b,750,()=>folderDlg(f),()=>setF(f.id),()=>setF(f.id));fb.append(b)}
  const nb=document.createElement('button');nb.type='button';nb.className='fchip new';nb.innerHTML='<svg class="i"><use href="#i-plus"/></svg><span>새 폴더</span>';
@@ -959,16 +1007,34 @@ $('fDel').addEventListener('click',async()=>{const f=fEdit;if(!f)return;$('dFold
  if(!await ask(`'${f.name}' 폴더를 지울까요? 안의 도안은 지워지지 않고 '전체'에 그대로 남습니다.`,'폴더 지우기'))return;
  FOL=FOL.filter(q=>q.id!==f.id);for(const k of Object.keys(FMAP))if(FMAP[k]===f.id)delete FMAP[k];if(curF===f.id){curF='all';LS.set('folder','all')}saveF();renderHome()});
 let urls=[];
+const dayOf=t=>{const d=new Date(t),n=new Date();return(d.getFullYear()!==n.getFullYear()?d.getFullYear()+'년 ':'')+`${d.getMonth()+1}월 ${d.getDate()}일`};
+const mbOf=n=>n<1048576?Math.max(1,Math.round(n/1024))+'KB':(n/1048576).toFixed(n<10485760?1:0)+'MB';
+const bakNote=()=>{const t=LS.get('bakAt',0);return t?`마지막 백업 ${dayOf(t)}.`:"아직 백업한 적이 없어요. 오른쪽 위 '백업'을 꾹 눌러 파일로 남겨 두세요."};
 async function renderHome(){for(const u of urls)URL.revokeObjectURL(u);urls=[];
- const imp=(await dbAll('pics')).sort((a,b)=>b.created-a.created),prog=new Map((await dbAll('prog')).map(p=>[p.id,p])),gal=$('gal');gal.textContent='';
- const all=[...imp,...SAMPLES];if(curF!=='all'&&!FOL.some(f=>f.id===curF))curF='all';
- const thumbOf=it=>{const pr=prog.get(it.id),bl=(pr&&pr.thumb)||it.thumb;if(bl){const u=URL.createObjectURL(bl);urls.push(u);return u}return svgURL(it)};
- renderFolders(all,thumbOf);
- const list=curF==='all'?all:all.filter(it=>folderOf(it.id)===curF);
- for(const it of list){const b=document.createElement('button');b.type='button';b.className='card';const im=document.createElement('img');im.alt='';im.draggable=false;im.src=thumbOf(it);
-  const pr=prog.get(it.id),s=document.createElement('span');s.textContent=it.name;b.append(im,s);hold(b,750,()=>cardMenu(it,!!pr),()=>openPic(it.id),()=>openPic(it.id));gal.append(b)}
- if(!list.length){const e=document.createElement('p');e.className='empty';const f=FOL.find(q=>q.id===curF);e.textContent=`'${f?f.name:''}' 폴더가 비어 있어요. 이 폴더를 연 채로 '도안 추가'를 하면 여기에 들어오고, 다른 그림은 꾹 눌러 이 폴더로 옮길 수 있어요.`;gal.append(e)}
- $('homeNote').textContent=dbOK?'그림을 꾹 누르면 폴더 옮기기·색칠 지우기·도안 삭제, 폴더를 꾹 누르면 이름 바꾸기·지우기 메뉴가 열립니다(어른용).':'지금 화면에서는 기기 저장이 막혀 있어, 창을 닫으면 불러온 도안과 색칠이 사라집니다. 사파리에서 홈 화면에 추가해 쓰면 저장됩니다.'}
+ const imp=(await dbAll('pics')).sort((a,b)=>b.created-a.created),prog=new Map((await dbAll('prog')).map(p=>[p.id,p])),works=(await dbAll('works')).sort((a,b)=>b.created-a.created),gal=$('gal');gal.textContent='';
+ const all=[...imp,...SAMPLES];if(curF!=='all'&&curF!=='works'&&!FOL.some(f=>f.id===curF))curF='all';
+ const objURL=bl=>{const u=URL.createObjectURL(bl);urls.push(u);return u};
+ const thumbOf=it=>{const pr=prog.get(it.id),bl=(pr&&pr.thumb)||it.thumb;return bl?objURL(bl):svgURL(it)};
+ renderFolders(all,thumbOf,works,w=>objURL(w.thumb||w.img));
+ if(curF==='works'){
+  for(const w of works){const b=document.createElement('button');b.type='button';b.className='card';const im=document.createElement('img');im.alt='';im.draggable=false;im.src=objURL(w.thumb||w.img);
+   const s=document.createElement('span');s.textContent=w.name||'내 작품';const sm=document.createElement('small');sm.textContent=dayOf(w.created)+(w.stars?' · '+'★'.repeat(w.stars):'');s.append(sm);b.append(im,s);
+   b.setAttribute('aria-label',`${w.name||'내 작품'}, ${dayOf(w.created)}`);b.addEventListener('click',()=>openWork(w));gal.append(b)}
+  if(!works.length){const e=document.createElement('p');e.className='empty';e.textContent="아직 내 작품이 없어요. 그림을 다 칠한 뒤 위쪽의 트로피 단추를 누르고 '내 작품에 넣기'를 고르면 여기에 모여요.";gal.append(e)}}
+ else{const list=curF==='all'?all:all.filter(it=>folderOf(it.id)===curF);
+  for(const it of list){const b=document.createElement('button');b.type='button';b.className='card';const im=document.createElement('img');im.alt='';im.draggable=false;im.src=thumbOf(it);
+   const pr=prog.get(it.id),s=document.createElement('span');s.textContent=it.name;b.append(im,s);hold(b,750,()=>cardMenu(it,!!pr),()=>openPic(it.id),()=>openPic(it.id));gal.append(b)}
+  if(!list.length){const e=document.createElement('p');e.className='empty';const f=FOL.find(q=>q.id===curF);e.textContent=`'${f?f.name:''}' 폴더가 비어 있어요. 이 폴더를 연 채로 '도안 추가'를 하면 여기에 들어오고, 다른 그림은 꾹 눌러 이 폴더로 옮길 수 있어요.`;gal.append(e)}}
+ $('homeNote').textContent=dbOK?'그림을 꾹 누르면 폴더 옮기기·색칠 지우기·도안 삭제, 폴더를 꾹 누르면 이름 바꾸기·지우기 메뉴가 열립니다(어른용). '+bakNote():'지금 화면에서는 기기 저장이 막혀 있어, 창을 닫으면 불러온 도안과 색칠이 사라집니다. 사파리에서 홈 화면에 추가해 쓰면 저장됩니다.'}
+/* ---------- 내 작품 보기 ---------- */
+let wkURL='',wkCur=null;
+function openWork(w){wkCur=w;if(wkURL)URL.revokeObjectURL(wkURL);wkURL=URL.createObjectURL(w.img);$('wkImg').src=wkURL;$('wkH').textContent=w.name||'내 작품';
+ $('wkSub').textContent=`${dayOf(w.created)}에 ${w.mode==='trace'?'다 그렸어요':'다 칠했어요'}${w.stars?` · 별 ${w.stars}개`:''}. 그림을 꾹 누르면 '사진 앱에 저장'을 고를 수 있습니다.`;
+ $('wkSave').hidden=!(dl||canShareFile('image/jpeg','a.jpg'));$('dWork').hidden=false}
+$('wkClose').addEventListener('click',()=>{$('dWork').hidden=true});
+$('wkSave').addEventListener('click',async()=>{const w=wkCur;if(!w)return;const r=await saveBlob(w.img,['내작품',stampOf(w.created),safeName(w.name)].filter(Boolean).join('-')+'.jpg',w.img.type||'image/jpeg');if(dl)toast(r==='ok'?'저장했어요':r==='cancel'?'저장을 취소했어요':'여기서는 파일 저장이 안 돼요')});
+const delWork=async()=>{const w=wkCur;if(!w)return;$('dWork').hidden=true;if(!await ask('이 작품을 지울까요? 되돌릴 수 없습니다.','지우기'))return;await dbDel('works',w.id);wkCur=null;renderHome()};
+hold($('wkDel'),900,delWork,()=>toast('어른이 꾹 눌러 주세요'),delWork);
 function cardMenu(it,hasProg){$('cardH').textContent=it.name;$('cReset').hidden=!hasProg;$('cDel').hidden=it.kind!=='import';$('dCard').hidden=false;
  const cf=$('cFolders'),inF=folderOf(it.id);cf.textContent='';
  if(!FOL.length)cf.innerHTML="<p class='fnone'>폴더가 아직 없어요. 위쪽의 '새 폴더'를 꾹 눌러 만들 수 있어요.</p>";
@@ -979,6 +1045,82 @@ function cardMenu(it,hasProg){$('cardH').textContent=it.name;$('cReset').hidden=
  $('cDel').onclick=async()=>{$('dCard').hidden=true;if(await ask('이 도안을 지울까요? 되돌릴 수 없습니다.','지우기')){await dbDel('pics',it.id);await dbDel('prog',it.id);if(FMAP[it.id]){delete FMAP[it.id];saveF()}if(cur&&cur.id===it.id){cur=null;LS.set('last','s-heart')}renderHome()}}}
 $('cClose').addEventListener('click',()=>{$('dCard').hidden=true});
 $('bHome').addEventListener('click',async()=>{await saveNow();await renderHome();show('home')});
+
+/* ---------- 백업: 도안·색칠·내 작품·폴더를 zip 파일 하나로 (어른용) ----------
+   zip은 압축 없이 담는다(그림 파일은 이미 압축돼 있다). 내 작품은 '내 작품/' 아래 보통 그림 파일로 들어가 앱 없이도 볼 수 있다.
+   불러오기는 합치기: 지금 있는 것은 지우지 않고 없는 것만 더하며, 같은 도안의 색칠은 더 최근 것을 남긴다 */
+let CRCT=null;
+function crc32(u){if(!CRCT){CRCT=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;CRCT[n]=c>>>0}}let c=0xffffffff;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return(c^0xffffffff)>>>0}
+const ENC=new TextEncoder();
+async function zipBlob(files,onp){const parts=[],cen=[];let off=0;const d=new Date(),dd=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate(),dt=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1);
+ for(let i=0;i<files.length;i++){const f=files[i],nm=ENC.encode(f.name),u=new Uint8Array(await f.blob.arrayBuffer()),crc=crc32(u),n=u.length;
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x800,true);h.setUint16(10,dt,true);h.setUint16(12,dd,true);h.setUint32(14,crc,true);h.setUint32(18,n,true);h.setUint32(22,n,true);h.setUint16(26,nm.length,true);
+  const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x800,true);c.setUint16(12,dt,true);c.setUint16(14,dd,true);c.setUint32(16,crc,true);c.setUint32(20,n,true);c.setUint32(24,n,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+  parts.push(h.buffer,nm,f.blob);cen.push(c.buffer,nm);off+=30+nm.length+n;if(onp)onp(i+1,files.length)}
+ let cs=0;for(const p of cen)cs+=p.byteLength;const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cen,e.buffer],{type:'application/zip'})}
+async function unzip(blob){const sz=blob.size,tl=Math.min(sz,65557);if(sz<22)throw new Error('zip');const tv=new DataView(await blob.slice(sz-tl).arrayBuffer());let p=-1;for(let i=tl-22;i>=0;i--)if(tv.getUint32(i,true)===0x06054b50){p=i;break}if(p<0)throw new Error('zip');
+ const n=tv.getUint16(p+10,true),cs=tv.getUint32(p+12,true),co=tv.getUint32(p+16,true),cd=new DataView(await blob.slice(co,co+cs).arrayBuffer()),dec=new TextDecoder(),ents=new Map();let q=0;
+ for(let i=0;i<n;i++){if(q+46>cd.byteLength||cd.getUint32(q,true)!==0x02014b50)throw new Error('zip');const nl=cd.getUint16(q+28,true);
+  ents.set(dec.decode(new Uint8Array(cd.buffer,cd.byteOffset+q+46,nl)),{m:cd.getUint16(q+10,true),cs:cd.getUint32(q+20,true),lo:cd.getUint32(q+42,true)});q+=46+nl+cd.getUint16(q+30,true)+cd.getUint16(q+32,true)}
+ async function get(name,type){const e=ents.get(name);if(!e)return null;const lh=new DataView(await blob.slice(e.lo,e.lo+30).arrayBuffer());if(lh.getUint32(0,true)!==0x04034b50)throw new Error('zip');
+  const s=e.lo+30+lh.getUint16(26,true)+lh.getUint16(28,true),raw=blob.slice(s,s+e.cs);
+  if(e.m===0)return new Blob([raw],{type:type||''});
+  if(e.m===8&&self.DecompressionStream)return new Blob([await new Response(raw.stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()],{type:type||''});
+  throw new Error('method')}
+ return{names:[...ents.keys()],get}}
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+const unb64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+const extOf=t=>t==='image/jpeg'?'jpg':t==='image/png'?'png':t==='image/webp'?'webp':'bin';
+const TA={Uint8Array,Uint16Array,Int16Array,Uint32Array,Int32Array,Float32Array,Float64Array,Uint8ClampedArray};
+/* 기록 하나를 백업 목록용으로: 그림(Blob)은 zip 안의 파일로, 숫자 배열은 글자로, 나머지는 그대로 */
+function packRec(r,dir,files,nameOf){const o={};for(const[k,v]of Object.entries(r)){
+  if(v instanceof Blob){const nm=(nameOf&&nameOf(k,v))||`${dir}/${r.id}-${k}.${extOf(v.type)}`;files.push({name:nm,blob:v});o[k]={file:nm,type:v.type,alt:nm.split('/').pop().split(' ').pop()}}
+  else if(ArrayBuffer.isView(v))o[k]={u8:b64(new Uint8Array(v.buffer,v.byteOffset,v.byteLength)),t:v.constructor.name};
+  else o[k]=v}return o}
+async function unpackRec(o,z){const r={};for(const[k,v]of Object.entries(o)){
+  if(v&&typeof v==='object'&&typeof v.file==='string'){let b=await z.get(v.file,v.type);if(!b&&v.alt){const nm=z.names.find(x=>x.endsWith(v.alt));if(nm)b=await z.get(nm,v.type)}r[k]=b}
+  else if(v&&typeof v==='object'&&typeof v.u8==='string'){const u=unb64(v.u8),C=TA[v.t]||Uint8Array;r[k]=C===Uint8Array?u:new C(u.buffer,0,Math.floor(u.byteLength/C.BYTES_PER_ELEMENT))}
+  else r[k]=v}return r}
+let bakZip=null,bakName='';
+async function updBak(){const[p,g,w]=await Promise.all([dbAll('pics'),dbAll('prog'),dbAll('works')]);let s=`넣은 도안 ${p.length}개 · 색칠 기록 ${g.length}개 · 내 작품 ${w.length}개`;
+ try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();if(e&&e.usage)s+=` · 쓰는 공간 약 ${mbOf(e.usage)}`}}catch(e){}
+ const t=LS.get('bakAt',0);s+='\n'+(t?`마지막 백업: ${dayOf(t)} ${new Date(t).getHours()}시 ${p2(new Date(t).getMinutes())}분`:'아직 백업한 적이 없어요.');
+ if(!dbOK)s+='\n지금 화면에서는 기기 저장이 막혀 있어, 창을 닫으면 내용이 사라집니다.';$('bakInfo').textContent=s}
+function openBak(){bakZip=null;$('bkReady').hidden=true;$('bakInfo').textContent='';updBak();$('dBak').hidden=false}
+async function makeBackup(){busy(true,'백업 만드는 중…');await frame();
+ try{await saveNow(true);const[pics,prog,works]=await Promise.all([dbAll('pics'),dbAll('prog'),dbAll('works')]),files=[];
+  const man={app:'saekchil',v:1,created:Date.now(),pics:pics.map(r=>packRec(r,'pics',files)),prog:prog.map(r=>packRec(r,'prog',files)),
+   works:works.map(r=>packRec(r,'works',files,(k,v)=>k==='img'?`내 작품/${[stampOf(r.created),safeName(r.name),r.id].filter(Boolean).join(' ')}.${extOf(v.type)}`:null)),folders:FOL,fmap:FMAP};
+  files.unshift({name:'backup.json',blob:new Blob([JSON.stringify(man)],{type:'application/json'})});
+  bakZip=await zipBlob(files,(i,n)=>{$('busyTxt').textContent=`백업 만드는 중… ${i}/${n}`});bakName=`색칠놀이터-백업-${stampOf(Date.now())}.zip`;
+  $('bkSum').textContent=`도안 ${pics.length}개 · 색칠 ${prog.length}개 · 내 작품 ${works.length}개 · ${mbOf(bakZip.size)}`;$('bkReady').hidden=false}
+ catch(e){console.error(e);bakZip=null;toast('백업 파일을 만들지 못했어요')}
+ busy(false)}
+$('bkMake').addEventListener('click',makeBackup);
+$('bkSave').addEventListener('click',async()=>{if(!bakZip)return;const r=await saveBlob(bakZip,bakName,'application/zip');
+ if(r==='ok'){LS.set('bakAt',Date.now());updBak();renderHome();if(dl)toast('저장했어요')}else if(r==='fail')toast('파일로 저장하지 못했어요')});
+$('bkClose').addEventListener('click',()=>{$('dBak').hidden=true;bakZip=null});
+$('bkLoad').addEventListener('click',()=>{const f=$('bkFile');f.value='';f.click()});
+$('bkFile').addEventListener('change',async()=>{const file=$('bkFile').files&&$('bkFile').files[0];if(!file)return;busy(true,'백업 읽는 중…');await frame();
+ let z=null,man=null;try{z=await unzip(file);const mj=await z.get('backup.json','application/json');man=mj?JSON.parse(await mj.text()):null}catch(e){console.error(e)}
+ if(!man||man.app!=='saekchil'||man.v!==1){busy(false);toast('색칠 놀이터 백업 파일이 아니에요');return}
+ const[pics,prog,works]=await Promise.all([dbAll('pics'),dbAll('prog'),dbAll('works')]);busy(false);
+ const hp=new Set(pics.map(r=>r.id)),hg=new Map(prog.map(r=>[r.id,+r.updated||0])),hw=new Set(works.map(r=>r.id)),okId=o=>o&&typeof o.id==='string'&&!!o.id,arr=a=>Array.isArray(a)?a:[];
+ const P=arr(man.pics).filter(o=>okId(o)&&!hp.has(o.id)),Gs=arr(man.prog).filter(o=>okId(o)&&(!hg.has(o.id)||(+o.updated||0)>hg.get(o.id))),Wk=arr(man.works).filter(o=>okId(o)&&!hw.has(o.id)),
+  F=arr(man.folders).filter(f=>f&&typeof f.id==='string'&&typeof f.name==='string'&&!FOL.some(q=>q.id===f.id));
+ if(!P.length&&!Gs.length&&!Wk.length&&!F.length){toast('새로 가져올 것이 없어요. 이미 다 들어 있어요');return}
+ const what=[P.length&&`도안 ${P.length}개`,Gs.length&&`색칠 ${Gs.length}개`,Wk.length&&`내 작품 ${Wk.length}개`,F.length&&`폴더 ${F.length}개`].filter(Boolean).join(', ');
+ if(!await ask(`백업에서 ${what}를 가져올까요? 지금 있는 것은 지우지 않아요.`,'가져오기'))return;
+ busy(true,'백업 가져오는 중…');await frame();let bad=0;
+ try{for(const o of P){const r=await unpackRec(o,z);if(r.line instanceof Blob)await dbPut('pics',r);else bad++}
+  for(const o of Gs){const r=await unpackRec(o,z);if(r.paint instanceof Blob)await dbPut('prog',r);else bad++}
+  for(const o of Wk){const r=await unpackRec(o,z);if(r.img instanceof Blob)await dbPut('works',r);else bad++}
+  for(const f of F)FOL.push({id:f.id,name:String(f.name).slice(0,16),created:+f.created||Date.now()});
+  const fm=man.fmap&&typeof man.fmap==='object'?man.fmap:{};for(const[k,v]of Object.entries(fm))if(!FMAP[k]&&FOL.some(q=>q.id===v))FMAP[k]=v;saveF()}
+ catch(e){console.error(e);bad++}
+ busy(false);$('dBak').hidden=true;await renderHome();toast(bad?`가져왔어요. 다만 ${bad}개는 파일이 상해 건너뛰었어요`:'백업을 가져왔어요')});
+hold($('bBak'),900,openBak,()=>toast('어른이 꾹 눌러 주세요'),openBak);
 
 /* ---------- 도안 추가 (어른용) ---------- */
 let addImg=null,kind='line';
