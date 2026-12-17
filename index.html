@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>색칠 놀이터</title>
-<meta name="claude:search" content="아이패드와 애플 펜슬로 쓰는 어린이용 색칠·따라 그리기 앱. 따뜻한 미색 책상 위에 흰 도화지가 놓이고, 왼쪽에는 사인펜·크레용·색연필·물감 붓·네온펜·반짝이펜·스프레이가 실물 모양으로 꽂힌 도구함과 페인트통·도장·지우개가, 오른쪽에는 둥근 물감 방울 팔레트(4묶음 68색과 직접 고르는 색)와 반짝이·홀로그램·무지개·인어 비늘·별밤 등 18가지 꾸미기 무늬가 떠 있는 차분한 그림 앱 화면. 고른 도구는 앞으로 쑥 나오고 펜 끝이 고른 색으로 바뀐다. 페인트통은 칸을 한 번에 채우고, 선 밖으로 나가지 않게 칠할 수 있으며, 흐린 선을 따라 그리면 별을 받는다. 하트·별·꽃·나비 같은 도장 12종, 되돌리기와 다시 하기. 어른은 색칠놀이 책 사진이나 컬러 그림을 불러와 도안으로 바꿀 수 있다.">
+<meta name="claude:search" content="아이패드와 애플 펜슬로 쓰는 어린이용 색칠·따라 그리기 앱. 따뜻한 미색 책상 위에 흰 도화지가 놓이고, 왼쪽에는 사인펜·크레용·색연필·물감 붓·네온펜·반짝이펜·스프레이가 실물 모양으로 꽂힌 도구함과 페인트통·도장·지우개가, 오른쪽에는 둥근 물감 방울 팔레트(4묶음 68색과 직접 고르는 색)와 반짝이·홀로그램·무지개·인어 비늘·별밤 등 18가지 꾸미기 무늬가 떠 있는 차분한 그림 앱 화면. 고른 도구는 앞으로 쑥 나오고 펜 끝이 고른 색으로 바뀐다. 페인트통은 칸을 한 번에 채우고, 선 밖으로 나가지 않게 칠할 수 있으며, 흐린 선을 따라 그리면 별을 받는다. 하트·별·꽃·나비 같은 도장 12종, 되돌리기와 다시 하기. 어른은 받아 둔 선 그림 파일을 선 그대로 넣거나, 색칠놀이 책 사진이나 컬러 그림을 불러와 도안으로 바꿀 수 있다.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="색칠 놀이터">
@@ -250,8 +250,8 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .ctl input[type=text]{width:100%;height:48px;padding:0 14px;border:0;border-radius:14px;background:var(--well);color:var(--ink);font:16px/1 "Gowun Dodum",system-ui,sans-serif;-webkit-user-select:text;user-select:text}
 .chk{justify-content:flex-start!important}
 .chk input{width:22px;height:22px;accent-color:var(--accent);flex:none}
-.seg2{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:3px;border-radius:999px;background:var(--well)}
-.seg2 button{min-height:42px;border:0;border-radius:999px;background:none;color:var(--soft);font-size:16px}
+.seg2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:3px;border-radius:999px;background:var(--well)}
+.seg2 button{min-height:42px;padding:0 6px;border:0;border-radius:999px;background:none;color:var(--soft);font-size:15px;white-space:nowrap}
 .seg2 button[aria-pressed=true]{background:var(--solid);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 2px 6px var(--shc)}
 .art{display:block;width:100%;max-height:60vh;object-fit:contain;background:#fff;border-radius:18px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
 @media (max-width:700px){.tune{grid-template-columns:minmax(0,1fr)}}
@@ -260,11 +260,12 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 <div class="box wide">
  <h2 id="addH">도안 추가 (어른용)</h2>
  <div id="addPick">
-  <label class="big" for="file"><svg class="i"><use href="#i-photo"/></svg>사진에서 도안 고르기</label>
+  <label class="big" for="file"><svg class="i"><use href="#i-photo"/></svg>사진·파일에서 도안 고르기</label>
   <input class="vh" type="file" id="file" accept="image/*">
   <ul>
-   <li>정품 색칠놀이 책 페이지를 정면에서, 밝은 곳에서 찍어 주세요. 사진 앱에서 그림 부분만 잘라 두면 가장 깔끔합니다.</li>
-   <li>캡처한 이미지도 됩니다. 흑백 선 그림은 '선 그림', 색이 칠해진 그림·사진은 '컬러 그림'으로 바꿉니다(자동으로 골라 줍니다).</li>
+   <li>받아 둔 색칠 도안 파일(PNG·JPG)은 '원본 그대로'로 넣으면 선을 손대지 않고 그대로 씁니다. 파일 앱에 저장한 그림은 고르기 창의 '파일 선택'에서 고를 수 있습니다.</li>
+   <li>정품 색칠놀이 책 페이지는 정면에서, 밝은 곳에서 찍어 '선 그림 사진'으로 넣습니다. 색이 칠해진 그림·사진은 '컬러 그림'으로 바꿉니다. 셋 중 알맞은 방식을 자동으로 골라 줍니다.</li>
+   <li>사진 앱에서 그림 부분만 잘라 두면 가장 깔끔합니다(사이트 이름 글자나 작은 견본 그림이 남으면 그것도 선이 됩니다).</li>
    <li>PDF 도안은 화면을 캡처한 뒤 잘라서 넣으세요.</li>
    <li>불러온 그림과 색칠한 결과는 이 기기 안에만 저장되고 어디로도 보내지 않습니다.</li>
   </ul>
@@ -274,7 +275,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
  <div id="addTune" class="tune" hidden>
   <div class="pv"><canvas id="cvPrev" width="10" height="10"></canvas></div>
   <div class="ctl">
-   <div class="seg2" role="group" aria-label="변환 방식"><button type="button" id="kLine" aria-pressed="true">선 그림</button><button type="button" id="kColor" aria-pressed="false">컬러 그림</button></div>
+   <div class="seg2" role="group" aria-label="변환 방식"><button type="button" id="kAsis" aria-pressed="false">원본 그대로</button><button type="button" id="kLine" aria-pressed="true">선 그림 사진</button><button type="button" id="kColor" aria-pressed="false">컬러 그림</button></div>
    <label for="rSens"><span id="sensTxt">선 찾기 감도</span> <output id="oSens">3</output></label>
    <input type="range" id="rSens" min="1" max="5" step="1" value="3">
    <label for="rGap">틈 메우기 <output id="oGap">2</output></label>
@@ -484,6 +485,14 @@ function colorArt(d,w,h,sens){const n=w*h,R0=new Uint8Array(n),G0=new Uint8Array
  for(let i=0;i<n;i++)if(dm[i]&&!op[i])m[i]=1;
  return despeckle(dilate(m,w,h,Math.max(1,Math.round(Math.max(w,h)/900))),w,h,Math.max(10,Math.round(n*2e-5)))}
 function looksColorful(d,w,h){const n=w*h,step=Math.max(1,Math.floor(n/30000));let c=0,t=0;for(let i=0;i<n;i+=step){const j=i*4,mx=Math.max(d[j],d[j+1],d[j+2]),mn=Math.min(d[j],d[j+1],d[j+2]);if(mx-mn>45)c++;t++}return c/t>.12}
+function looksCleanArt(d,w,h){const n=w*h;let wh=0,mid=0;for(let i=0;i<n;i++){const j=i*4,L=(d[j]*299+d[j+1]*587+d[j+2]*114)/1000;if(L>=240)wh++;else if(L>60&&L<200)mid++}return wh/n>.55&&mid/n<.15}
+const ASIS=[110,140,165,190,215];
+const darkAt=(d,j)=>Math.max(255-d[j],255-d[j+1],255-d[j+2]);
+function asisMask(d,w,h,s){const n=w*h,m=new Uint8Array(n),th=256-ASIS[clamp(s,1,5)-1];for(let i=0;i<n;i++)if(darkAt(d,i*4)>=th)m[i]=1;return m}
+/* 흰 종이 위의 선을 그대로 떼어 낸다: 흰색은 투명, 검은 선은 불투명, 흐린 가장자리는 반투명 (흰 바탕에 다시 놓으면 원본과 같다) */
+function inkLayer(d,w,h){const c=mkC(w,h),x=c.getContext('2d'),img=x.createImageData(w,h),o=img.data;
+ for(let j=0;j<d.length;j+=4){const a=darkAt(d,j);if(a<4)continue;const k=255/a;o[j]=Math.max(0,Math.round(255-(255-d[j])*k));o[j+1]=Math.max(0,Math.round(255-(255-d[j+1])*k));o[j+2]=Math.max(0,Math.round(255-(255-d[j+2])*k));o[j+3]=a}
+ x.putImageData(img,0,0);return c}
 function maskToCanvas(m,w,h){const c=mkC(w,h),x=c.getContext('2d'),img=x.createImageData(w,h),u=new Uint32Array(img.data.buffer),ink=pack(29,29,31);
  for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){const i=y*w+xx;if(m[i]){u[i]=ink;continue}let k=0;if(xx>0&&m[i-1])k++;if(xx<w-1&&m[i+1])k++;if(y>0&&m[i-w])k++;if(y<h-1&&m[i+w])k++;if(k)u[i]=pack(29,29,31,Math.min(170,k*60))}
  x.putImageData(img,0,0);return c}
@@ -593,7 +602,7 @@ async function openPic(id){
  const imp=pic.kind==='import';let w,h;if(imp){w=pic.w;h=pic.h}else{const k=2048/Math.max(pic.w,pic.h);w=Math.round(pic.w*k);h=Math.round(pic.h*k)}
  for(const c of[cvP,cvL,cvV,tmp,mk,snap,shCv]){c.width=w;c.height=h}W=w;H=h;MKI=mc.createImageData(W,H);maskL=-1;patCache.clear();
  lc.clearRect(0,0,W,H);if(imp){const b=await loadImg(pic.line);if(b)lc.drawImage(b,0,0,W,H)}else drawSample(lc,pic,W,H);
- const a=lc.getImageData(0,0,W,H).data,thr=imp?200:100;LINE=new Uint8Array(W*H);for(let i=0,j=3;i<LINE.length;i++,j+=4)LINE[i]=a[j]>=thr?1:0;
+ const a=lc.getImageData(0,0,W,H).data,thr=imp?(pic.lth||200):100;LINE=new Uint8Array(W*H);for(let i=0,j=3;i<LINE.length;i++,j+=4)LINE[i]=a[j]>=thr?1:0;
  const rg=regions(LINE,W,H,imp?(pic.gap==null?2:pic.gap):0);LAB=rg.lab;BOX=rg.box;
  buildGrid();pc.clearRect(0,0,W,H);U.length=0;ub=0;RD.length=0;rb=0;updUR();
  const pr=await dbGet('prog',pic.id);
@@ -866,24 +875,26 @@ function openAdd(){addImg=null;$('addPick').hidden=false;$('addTune').hidden=tru
 hold($('bAdd'),900,openAdd,()=>toast('어른이 꾹 눌러 주세요'),openAdd);
 $('aCancel').addEventListener('click',()=>{$('dAdd').hidden=true;addImg=null});
 $('cFinger').addEventListener('change',e=>{st.finger=e.target.checked;LS.set('finger',st.finger)});
-function setKind(k){kind=k;$('kLine').setAttribute('aria-pressed',k==='line');$('kColor').setAttribute('aria-pressed',k==='color');$('sensTxt').textContent=k==='line'?'선 찾기 감도':'색 나누기(세밀함)';prevSoon()}
-$('kLine').addEventListener('click',()=>setKind('line'));$('kColor').addEventListener('click',()=>setKind('color'));
+const KIND={asis:['선으로 볼 진하기',"선은 파일 그대로 씁니다. 연한 회색 선도 칸을 나누게 하려면 '선으로 볼 진하기'를 올리고, 한 색이 선 틈으로 번지면 '틈 메우기'를 올리세요."],line:['선 찾기 감도',"한 색이 선을 넘어 번지면 '틈 메우기'를 올리고, 잡티가 많으면 감도를 내리세요."],color:['색 나누기(세밀함)',"칸이 너무 잘게 나뉘면 세밀함을 내리고, 한 색이 선을 넘어 번지면 '틈 메우기'를 올리세요."]};
+function setKind(k){kind=k;for(const q of['asis','line','color'])$('k'+q[0].toUpperCase()+q.slice(1)).setAttribute('aria-pressed',k===q);$('sensTxt').textContent=KIND[k][0];$('tuneTip').textContent=KIND[k][1];prevSoon()}
+$('kAsis').addEventListener('click',()=>setKind('asis'));$('kLine').addEventListener('click',()=>setKind('line'));$('kColor').addEventListener('click',()=>setKind('color'));
 $('file').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;const im=await loadImg(f);if(!im||!im.width){toast('이 사진은 열 수 없어요');return}
  addImg=im;$('tName').value='';$('addPick').hidden=true;$('addTune').hidden=false;$('aSave').hidden=false;
- const k=200/Math.max(im.width,im.height),w=Math.max(1,Math.round(im.width*k)),h=Math.max(1,Math.round(im.height*k)),c=mkC(w,h),x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
- setKind(looksColorful(x.getImageData(0,0,w,h).data,w,h)?'color':'line')});
+ const k=Math.min(1,600/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*k)),h=Math.max(1,Math.round(im.height*k)),c=mkC(w,h),x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
+ const d=x.getImageData(0,0,w,h).data;setKind(looksColorful(d,w,h)?'color':looksCleanArt(d,w,h)?'asis':'line')});
 for(const id of['rSens','rGap','cRegions'])$(id).addEventListener('input',()=>{$('oSens').textContent=$('rSens').value;$('oGap').textContent=$('rGap').value;prevSoon()});
 let pvT=0;const prevSoon=()=>{cancelAnimationFrame(pvT);pvT=requestAnimationFrame(preview)};
-const toMask=(d,w,h,s)=>kind==='color'?colorArt(d,w,h,s):lineArt(d,w,h,s);
+const toMask=(d,w,h,s)=>kind==='asis'?asisMask(d,w,h,s):kind==='color'?colorArt(d,w,h,s):lineArt(d,w,h,s);
 function preview(){if(!addImg)return;const iw=addImg.width,ih=addImg.height,k=1024/Math.max(iw,ih),w=Math.max(1,Math.round(iw*k)),h=Math.max(1,Math.round(ih*k)),c=$('cvPrev');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});
- x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(addImg,0,0,w,h);const m=toMask(x.getImageData(0,0,w,h).data,w,h,+$('rSens').value),out=x.createImageData(w,h),u=new Uint32Array(out.data.buffer);let n='';
+ x.imageSmoothingQuality='high';x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(addImg,0,0,w,h);const m=toMask(x.getImageData(0,0,w,h).data,w,h,+$('rSens').value),out=x.createImageData(w,h),u=new Uint32Array(out.data.buffer);let n='';
  if($('cRegions').checked){const g=+$('rGap').value,rg=regions(m,w,h,g?Math.max(1,Math.round(g/2)):0);for(let i=0;i<w*h;i++){const L=rg.lab[i];u[i]=L<0?0xffffffff:PAST[L%PAST.length]}n=`칸 ${rg.n}개`}else u.fill(0xffffffff);
- const ink=pack(29,29,31);for(let i=0;i<w*h;i++)if(m[i])u[i]=ink;x.putImageData(out,0,0);$('oN').textContent=n}
+ if(kind==='asis'){x.putImageData(out,0,0);x.globalCompositeOperation='multiply';x.drawImage(addImg,0,0,w,h);x.globalCompositeOperation='source-over'}
+ else{const ink=pack(29,29,31);for(let i=0;i<w*h;i++)if(m[i])u[i]=ink;x.putImageData(out,0,0)}$('oN').textContent=n}
 $('aSave').addEventListener('click',async()=>{if(!addImg)return;const img=addImg,name=$('tName').value.trim(),sens=+$('rSens').value,gap=+$('rGap').value;$('dAdd').hidden=true;busy(true,'도안 만드는 중…');await frame();
- try{const k=2048/Math.max(img.width,img.height),w=Math.round(img.width*k),h=Math.round(img.height*k),c=mkC(w,h),x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
-  const m=toMask(x.getImageData(0,0,w,h).data,w,h,sens),lcv=maskToCanvas(m,w,h),line=await toBlob(lcv,'image/png');
+ try{const k=2048/Math.max(img.width,img.height),w=Math.round(img.width*k),h=Math.round(img.height*k),c=mkC(w,h),x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
+  const asis=kind==='asis',dd=x.getImageData(0,0,w,h).data,lcv=asis?inkLayer(dd,w,h):maskToCanvas(toMask(dd,w,h,sens),w,h),line=await toBlob(lcv,'image/png');
   const tk=360/Math.max(w,h),t2=mkC(Math.round(w*tk),Math.round(h*tk)),tx=t2.getContext('2d');tx.fillStyle='#fff';tx.fillRect(0,0,t2.width,t2.height);tx.drawImage(lcv,0,0,t2.width,t2.height);const th=await toBlob(t2,'image/jpeg',.85);
-  const n=(await dbAll('pics')).length,ok=!!line&&await dbPut('pics',{id:'p'+Date.now().toString(36),name:name||`새 도안 ${n+1}`,kind:'import',w,h,gap,line,thumb:th,created:Date.now()});
+  const n=(await dbAll('pics')).length,ok=!!line&&await dbPut('pics',Object.assign({id:'p'+Date.now().toString(36),name:name||`새 도안 ${n+1}`,kind:'import',w,h,gap,line,thumb:th,created:Date.now()},asis?{mode:'asis',lth:256-ASIS[clamp(sens,1,5)-1]}:{}));
   addImg=null;await renderHome();toast(ok?'도안을 저장했어요':'이 화면에서는 저장되지 않아요 (창을 닫으면 사라짐)')}catch(e){console.error(e);toast('도안을 만들지 못했어요')}
  busy(false)});
 
